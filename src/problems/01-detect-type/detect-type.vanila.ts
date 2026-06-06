@@ -23,14 +23,19 @@ export type TType =
   | string
 
 export const detectType = (value: any): TType => {
-    throw new Error('Not implemented')
+  if (value == null) return `${value}`
+  const proto = Object.getPrototypeOf(value)
+
+  return proto?.constructor?.name.toLowerCase() ?? 'object'
+  return 'error'
+  throw new Error('Not implemented')
 }
 
 // --- Examples ---
 // Uncomment to test your implementation:
 
-// console.log(detectType(null))        // Expected: "null"
-// console.log(detectType(undefined))   // Expected: "undefined"
+console.log(detectType(null)) // Expected: "null"
+console.log(detectType(undefined)) // Expected: "undefined"
 // console.log(detectType(42))          // Expected: "number"
 // console.log(detectType('hello'))     // Expected: "string"
 // console.log(detectType(true))        // Expected: "boolean"
